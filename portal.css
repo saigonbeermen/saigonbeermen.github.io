@@ -1,0 +1,188 @@
+@font-face {
+  font-family:"Be Vietnam Pro";
+  src:url("assets/fonts/BeVietnamPro-Regular.ttf") format("truetype");
+  font-weight:400;
+  font-display:swap;
+}
+@font-face {
+  font-family:"Be Vietnam Pro";
+  src:url("assets/fonts/BeVietnamPro-Bold.ttf") format("truetype");
+  font-weight:700;
+  font-display:swap;
+}
+@font-face {
+  font-family:"Be Vietnam Pro";
+  src:url("assets/fonts/BeVietnamPro-ExtraBold.ttf") format("truetype");
+  font-weight:800;
+  font-display:swap;
+}
+:root {
+  color-scheme:dark;
+  --background:#0b1c16;
+  --paper:#122b21;
+  --ink:#f5f1e6;
+  --muted:#bdcdc1;
+  --champagne:#e8cb92;
+  --line:#536658;
+  font-family:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;
+}
+*,*::before,*::after {box-sizing:border-box}
+body {
+  min-height:100vh;
+  min-height:100svh;
+  margin:0;
+  background:radial-gradient(ellipse at 67% 0%,#1a3529 0%,var(--background) 60%);
+  color:var(--ink);
+  line-height:1.6;
+}
+.portal {
+  width:min(100%,1120px);
+  margin-inline:auto;
+  padding:max(30px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right))
+    max(24px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));
+}
+.hero {
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(20px,5vw,64px);
+  padding:clamp(28px,5.6vw,74px);
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:22px;
+  background:linear-gradient(117deg,#132c22 5%,#1d3a2c 65%,#274936);
+  box-shadow:0 24px 58px #07110c70;
+}
+.hero::before {
+  position:absolute;
+  inset:12px;
+  z-index:-1;
+  border:1px solid #e8cb922b;
+  border-radius:13px;
+  content:"";
+  pointer-events:none;
+}
+.intro {grid-area:1 / 1;min-width:0}
+.crest {
+  grid-area:1 / 2;
+  justify-self:center;
+  display:block;
+  width:min(100%,290px);
+  height:auto;
+  aspect-ratio:1;
+  object-fit:contain;
+  filter:drop-shadow(0 14px 20px #030e09a0);
+}
+.eyebrow {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0 0 16px;
+  color:var(--champagne);
+  font-size:.71rem;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+.eyebrow::before {width:23px;height:1px;background:currentColor;content:""}
+h1 {
+  margin:0;
+  font-size:clamp(2.3rem,5.3vw,4.7rem);
+  font-weight:800;
+  line-height:1.02;
+  letter-spacing:-.055em;
+}
+h1 span {display:block}
+.slogan {
+  margin:15px 0 0;
+  color:var(--champagne);
+  font-size:clamp(.72rem,1.35vw,.94rem);
+  font-weight:700;
+  letter-spacing:.13em;
+}
+.description {max-width:37ch;margin:17px 0 24px;color:var(--muted);font-size:.92rem}
+.cta {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  width:min(100%,340px);
+  min-height:56px;
+  padding:12px 16px;
+  border-radius:9px;
+  background:var(--champagne);
+  color:#122319;
+  font-size:.82rem;
+  font-weight:800;
+  text-decoration:none;
+}
+.cta:hover {background:#f8dda7}
+.cta:focus-visible,.footer a:focus-visible {outline:3px solid var(--ink);outline-offset:4px}
+.cta svg,.features svg {
+  flex:none;
+  width:24px;
+  height:24px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.features {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+  margin:14px 0 0;
+  padding:0;
+  list-style:none;
+}
+.features li {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:0;
+  padding:14px 15px;
+  border:1px solid #3e5548;
+  border-radius:10px;
+  background:var(--paper);
+}
+.features svg {color:var(--champagne)}
+.features strong,.features small {display:block}
+.features strong {font-size:.82rem;font-weight:700}
+.features small {color:var(--muted);font-size:.72rem}
+.footer {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px 20px;
+  margin:20px 0 0;
+  color:var(--muted);
+  font-size:.72rem;
+}
+.footer a {color:var(--champagne);text-underline-offset:.23em}
+@media(max-width:680px) {
+  .portal {padding-top:max(12px,env(safe-area-inset-top))}
+  .hero {
+    grid-template-columns:minmax(0,1fr);
+    gap:12px;
+    padding:22px 20px 24px;
+    text-align:center;
+    border-radius:17px;
+  }
+  .hero::before {inset:7px;border-radius:11px}
+  .crest {grid-area:1 / 1;width:clamp(122px,35vw,170px)}
+  .intro {grid-area:2 / 1}
+  .eyebrow {justify-content:center;margin-bottom:9px;letter-spacing:.10em}
+  .eyebrow::before {width:13px}
+  h1 {font-size:clamp(1.88rem,8.25vw,3.25rem);line-height:1.04}
+  .slogan {margin-top:11px;letter-spacing:.09em}
+  .description {margin:12px auto 15px;font-size:.82rem}
+  .cta {margin-inline:auto;min-height:52px;text-align:left;font-size:.76rem}
+  .features {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+  .features li {padding:10px;gap:8px}
+  .features svg {width:21px;height:21px}
+  .footer {margin-top:14px}
+}
